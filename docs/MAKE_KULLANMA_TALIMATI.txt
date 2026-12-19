@@ -1,0 +1,116 @@
+================================================================================
+                        MAKE KULLANMA TALIMATI
+          ESOGU OOP I - Course Registration and Grading System
+================================================================================
+
+Bu belge, projeyi Linux, macOS ve Windows ortamlarinda Makefile kullanarak
+nasil derleyip test edeceginizi aciklar.
+
+
+1. GEREKSINIMLER
+--------------------------------------------------------------------------------
+Projeyi derlemek icin C++17 destekli bir g++ derleyicisi ve GNU Make gerekir.
+
+- Linux (Fedora / Ubuntu vb.):
+    g++ ve make kurulu olmalidir.
+    Kontrol:
+      g++ --version
+      make --version
+
+- Windows (MinGW-w64 / MSYS2):
+    MinGW-w64 (g++ ve mingw32-make) veya MSYS2 kurulu ve PATH'e ekli olmalidir.
+    Kontrol (PowerShell / CMD):
+      g++ --version
+      mingw32-make --version
+
+    Not: Windows'ta PowerShell veya CMD kullaniyorsaniz asagidaki tum
+    komutlarda "make" yerine "mingw32-make" yazabilirsiniz.
+    MSYS2 / Git Bash kullaniyorsaniz dogrudan "make" yazabilirsiniz.
+
+
+2. TEMEL KOMUTLAR
+--------------------------------------------------------------------------------
+Komutlar projenin ana dizininde (Makefile'in bulundugu klasorde) calistirilir.
+
+  make
+      src/ altindaki kaynak dosyalari ve tests/ altindaki tum testleri derler.
+      src/main.cpp dosyasi mevcutsa ana uygulamayi da derler.
+
+  make test
+      Tum birim testlerini derler ve sirayla calistirir.
+      Herhangi bir test basarisiz olursa islem durur.
+
+  make tests
+      Yalnizca test calistirilabilir dosyalarini derler, calistirmaz.
+
+  make run-test-<TestAdi>
+      Sadece belirtilen tek bir testi derler ve calistirir.
+      Ornek:
+        make run-test-Test_WP07
+        mingw32-make run-test-Test_WP07
+
+  make app
+      Ana uygulamayi derler (src/main.cpp dosyasinin bulunmasi gerekir).
+
+  make run
+      Ana uygulamayi derler ve calistirir.
+
+  make clean
+      Derleme sonucu olusan build/ klasorunu tamamen siler.
+
+  make rebuild
+      Once clean, ardindan all hedefini calistirarak her seyi bastan derler.
+
+  make help
+      Kullanilabilir tum hedeflerin kisa ozetini ekrana yazdirir.
+
+
+3. PROJE VE CIKTI DIZIN YAPISI
+--------------------------------------------------------------------------------
+Kaynak klasorleri:
+  include/        -> Baslik (.h) dosyalari
+  src/            -> Kaynak (.cpp) dosyalari
+  tests/          -> Birim test (.cpp) dosyalari
+
+Derleme ciktilari (otomatik olusturulur):
+  build/bin/            -> Ana uygulama binary dosyasi
+                           (Linux: course_registration_system)
+                           (Windows: course_registration_system.exe)
+  build/bin/tests/      -> Test binary dosyalari (orn. Test_WP07 / Test_WP07.exe)
+  build/obj/            -> Ara derleme (.o) ve bagimlilik (.d) dosyalari
+  build/obj/tests/      -> Test ara derleme (.o, .d) dosyalari
+
+Not: build/ dizini .gitignore icinde yer alir. Derlenmis binary ve .o
+dosyalari Git reposuna eklenmemelidir.
+
+
+4. YENI DOSYA EKLEME
+--------------------------------------------------------------------------------
+Makefile yeni dosyalari otomatik olarak algilar; Makefile'i elle duzenlemeye
+gerek yoktur:
+
+- Yeni sinif eklerken:
+    Header dosyasini include/ altina, .cpp dosyasini src/ altina koyun.
+- Yeni birim test eklerken:
+    Kendi main() fonksiyonuna sahip test dosyasini tests/ altina koyun
+    (orn. tests/Test_WP08.cpp). "make test" komutu yeni testi otomatik
+    olarak derleyip calistiracaktir.
+- Header degisiklikleri:
+    include/ altindaki bir .h dosyasi degistiginde yalnizca o dosyaya bagli
+    .cpp dosyalari yeniden derlenir (-MMD -MP bagimlilik takibi aktiftir).
+
+
+5. SIK KARSILASILAN SORUNLAR (WINDOWS)
+--------------------------------------------------------------------------------
+- "'make' is not recognized..." hatasi:
+    PowerShell veya CMD'de "make" yerine "mingw32-make" kullanin.
+    (Alternatif olarak MSYS2 veya Git Bash terminali kullanabilirsiniz.)
+
+- "'g++' is not recognized..." hatasi:
+    MinGW-w64 kurulumundaki "bin" klasorunu (orn. C:\msys64\ucrt64\bin veya
+    C:\mingw64\bin) Windows PATH ortam degiskenine ekleyin ve terminali
+    kapatip yeniden acin.
+
+- Derleme oncesi temizlik:
+    Dal (branch) degistirdikten sonra beklenmeyen derleme hatalari olursa
+    "make rebuild" (Windows'ta "mingw32-make rebuild") calistirin.
