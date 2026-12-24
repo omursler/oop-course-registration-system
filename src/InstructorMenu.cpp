@@ -189,7 +189,7 @@ void InstructorMenu::changeGradingPolicy() {
 
     std::cout << "\nNotlandırma Politikası:\n"
               << "  1. Harf Notu (AA - FF)\n"
-              << "  2. Geçti / Kaldı (P / F)\n"
+              << "  2. Geçti / Kaldı (YT / YZ)\n"
               << "  0. İptal\n";
 
     int choice = readInput<int>("Seçim: ");
