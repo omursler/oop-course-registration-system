@@ -5,6 +5,7 @@
  */
 
 #include "Instructor.h"
+#include "InstructorMenu.h"
 #include "Exceptions.h"
 
 Instructor::Instructor(int userID, const std::string& name, const std::string& username, const std::string& password, const std::string& title) 
@@ -30,7 +31,8 @@ void Instructor::setTitle(const std::string& title) {
 }
 
 void Instructor::showMenu(Department& dept) {
-    (void)dept;
+    InstructorMenu menu(*this, dept);
+    menu.run();
 }
 
 void Instructor::printProperties(std::ostream& os) const {

@@ -5,6 +5,7 @@
  */
 
 #include "Student.h"
+#include "StudentMenu.h"
 #include "Exceptions.h"
 #include <ostream>
 
@@ -31,7 +32,8 @@ int Student::getMaxCredits() const {
 }
 
 void Student::showMenu(Department& dept) {
-    (void)dept;
+    StudentMenu menu(*this, dept);
+    menu.run();
 }
 
 void Student::printProperties(std::ostream& os) const {
