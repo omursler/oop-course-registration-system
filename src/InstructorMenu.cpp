@@ -36,6 +36,7 @@ std::vector<std::string> InstructorMenu::getOptions() const {
         "Not Gir",
         "Notları Kesinleştir",
         "Not Listesini Görüntüle",
+        "Bilgilerimi Göster",
         "Oturumu Kapat"
     };
 }
@@ -64,6 +65,9 @@ void InstructorMenu::handleChoice(int choice) {
             showGradeList();
             break;
         case 7:
+            showMyInfo();
+            break;
+        case 8:
             stop();
             break;
         default:
@@ -291,4 +295,11 @@ void InstructorMenu::showGradeList() const {
 
     std::cout << std::endl;
     course->printGradeList();
+}
+
+void InstructorMenu::showMyInfo() const {
+    std::cout << "Kullanıcı Bilgilerim:\n" << std::endl;
+    instructor.printProperties();
+    std::cout << "Sorumlu Olduğu Ders Sayısı: "
+              << dept.coursesOfInstructor(&instructor).size() << std::endl;
 }
