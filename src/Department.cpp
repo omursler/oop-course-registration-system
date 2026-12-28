@@ -43,7 +43,8 @@ void Department::addUser(User* u) {
     }
     if (containsID(users, u->getID())) {
         int id = u->getID();
-        delete u;   // Sahiplik alindi; reddedilen nesne sizdirilmaz.
+        // Reddedilen nesne silinir; zaten listede olan ayni nesneye dokunulmaz.
+        if (findByID(users, id) != u) delete u;
         throw ValidationException(to_string(id) + " kimlikli kullanici zaten var.");
     }
     users.push_back(u);
@@ -55,7 +56,7 @@ void Department::addCourse(Course* c) {
     }
     if (containsID(courses, c->getID())) {
         int id = c->getID();
-        delete c;
+        if (findByID(courses, id) != c) delete c;
         throw ValidationException(to_string(id) + " kimlikli ders zaten var.");
     }
     courses.push_back(c);
