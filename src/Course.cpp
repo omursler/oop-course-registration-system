@@ -128,6 +128,12 @@ void Course::addAssessment(Assessment* a) {
     if (a == nullptr) {
         throw ValidationException("Degerlendirme bos olamaz.");
     }
+    // Ayni nesne iki kez eklenirse iki kez silinirdi; dokunmadan reddet.
+    for (const Assessment* existing : assessments) {
+        if (existing == a) {
+            throw ValidationException("Bu degerlendirme derse zaten ekli.");
+        }
+    }
 
     try {
         requireStatus(CourseStatus::Open, "degerlendirme ekleme");
@@ -160,7 +166,7 @@ void Course::setPolicy(GradingPolicy* p) {
     try {
         requireStatus(CourseStatus::Open, "notlandirma politikasi degistirme");
     } catch (...) {
-        delete p;
+        if (p != policy) delete p;   // Kullanilan politika silinmez.
         throw;
     }
     if (p != policy) {

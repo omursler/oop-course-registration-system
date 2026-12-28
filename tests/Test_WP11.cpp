@@ -389,6 +389,33 @@ static void testDepartment() {
     cout << "[OK] Department (WP-10): login, findCourse, kredi siniri" << endl;
 }
 
+// Zaten sahip olunan nesne tekrar verilirse silinmemeli (cift silme olmaz).
+static void testSameObjectTwice() {
+    Department dept("Bilgisayar Muhendisligi");
+    Instructor* ins = new Instructor(2001, "Dr. Ayse Yilmaz", "ayilmaz", "pass", "Dr.");
+    dept.addUser(ins);
+    expectThrow<ValidationException>([&] { dept.addUser(ins); });
+    CHECK(dept.getUsers().size() == 1);
+    CHECK(ins->getID() == 2001);
+
+    Course* c = new Course(101, "OOP I", 4, 10, ins);
+    dept.addCourse(c);
+    expectThrow<ValidationException>([&] { dept.addCourse(c); });
+    CHECK(dept.getCourses().size() == 1);
+
+    Exam* fin = new Exam("Final", 50.0);
+    c->addAssessment(fin);
+    expectThrow<ValidationException>([&] { c->addAssessment(fin); });
+    CHECK(c->getAssessments().size() == 1);
+
+    c->addAssessment(new Exam("Midterm", 50.0));
+    c->startGrading();
+    expectThrow<CourseRuleException>([&] { c->setPolicy(c->getPolicy()); });
+    CHECK(c->getPolicy() != nullptr);
+
+    cout << "[OK] Ayni nesnenin tekrar verilmesi" << endl;
+}
+
 int main() {
     cout << "=== WP-11 Unit Tests: Enrollment / Course / Department ===" << endl;
 
@@ -399,6 +426,7 @@ int main() {
     testRule4StateMachine();
     testPassFailPolicy();
     testDepartment();
+    testSameObjectTwice();
 
     cout << "Tum testler basarili (" << passedChecks << " kontrol)." << endl;
     return 0;
