@@ -260,7 +260,7 @@ void testStudentMenu() {
     dept.addCourse(c3);
 
     TestableStudentMenu menu(*stu, dept);
-    CHECK(menu.getOptions().size() == 5);
+    CHECK(menu.getOptions().size() == 6);
     CHECK(menu.getTitle().find("Ali Kaya") != std::string::npos);
     CHECK(menu.getTitle().find("0/10") != std::string::npos);
 
@@ -345,7 +345,19 @@ void testStudentMenu() {
         CHECK(io.output().find("BA") != std::string::npos);
     }
 
-    menu.handleChoice(4); // Oturumu kapat
+    // 4: Bilgilerimi goster
+    {
+        StdIORedirect io;
+        menu.handleChoice(4);
+        CHECK(io.output().find("1001") != std::string::npos);
+        CHECK(io.output().find("Ali Kaya") != std::string::npos);
+        CHECK(io.output().find("akaya") != std::string::npos);
+        CHECK(io.output().find("Student") != std::string::npos);
+        CHECK(io.output().find("Max Credits: 10") != std::string::npos);
+        CHECK(io.output().find("4/10") != std::string::npos);
+    }
+
+    menu.handleChoice(5); // Oturumu kapat
     std::cout << "[OK] WP-03b: StudentMenu" << std::endl;
 }
 
@@ -370,7 +382,7 @@ void testInstructorMenu() {
     dept.enroll(stu, 101);
 
     TestableInstructorMenu menu(*ins1, dept);
-    CHECK(menu.getOptions().size() == 8);
+    CHECK(menu.getOptions().size() == 9);
     CHECK(menu.getTitle().find("Dr. Ayse Yilmaz") != std::string::npos);
 
     // Dersi olmayan hoca icin showMyCourses
@@ -519,7 +531,19 @@ void testInstructorMenu() {
         CHECK(io.output().find("BA") != std::string::npos);
     }
 
-    menu.handleChoice(7); // Oturumu kapat
+    // 7: Bilgilerimi goster
+    {
+        StdIORedirect io;
+        menu.handleChoice(7);
+        CHECK(io.output().find("2001") != std::string::npos);
+        CHECK(io.output().find("Dr.") != std::string::npos);
+        CHECK(io.output().find("Ayse Yilmaz") != std::string::npos);
+        CHECK(io.output().find("ayilmaz") != std::string::npos);
+        CHECK(io.output().find("Instructor") != std::string::npos);
+        CHECK(io.output().find("Sorumlu Olduğu Ders Sayısı: 1") != std::string::npos);
+    }
+
+    menu.handleChoice(8); // Oturumu kapat
     std::cout << "[OK] WP-03c: InstructorMenu" << std::endl;
 }
 

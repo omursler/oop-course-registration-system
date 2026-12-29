@@ -22,6 +22,7 @@ private:
     void enrollCourse();
     void dropCourse();
     void showMyCoursesAndGrades() const;
+    void showMyInfo() const;
 protected:
     std::string getTitle() const override;
     std::vector<std::string> getOptions() const override;

@@ -27,6 +27,7 @@ private:
     void enterScore();
     void finalizeGrades();
     void showGradeList() const;
+    void showMyInfo() const;
 protected:
     std::string getTitle() const override;
     std::vector<std::string> getOptions() const override;

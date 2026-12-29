@@ -29,6 +29,7 @@ std::vector<std::string> StudentMenu::getOptions() const {
         "Derse Kayıt Ol",
         "Dersten Çık",
         "Derslerim ve Notlarım",
+        "Bilgilerimi Göster",
         "Oturumu Kapat"
     };
 }
@@ -48,6 +49,9 @@ void StudentMenu::handleChoice(int choice) {
             showMyCoursesAndGrades();
             break;
         case 4:
+            showMyInfo();
+            break;
+        case 5:
             stop();
             break;
         default:
@@ -152,5 +156,12 @@ void StudentMenu::showMyCoursesAndGrades() const {
     std::cout.precision(oldPrec);
 
     std::cout << "Toplam Kredi: " << dept.totalCredits(student.getID())
+              << "/" << student.getMaxCredits() << std::endl;
+}
+
+void StudentMenu::showMyInfo() const {
+    std::cout << "Kullanıcı Bilgilerim:\n" << std::endl;
+    student.printProperties();
+    std::cout << "Mevcut Kredi: " << dept.totalCredits(student.getID())
               << "/" << student.getMaxCredits() << std::endl;
 }
